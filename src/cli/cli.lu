@@ -9,7 +9,7 @@ use out
 
 /// The version every `--version` names.
 pub fn version() -> str {
-    "0.1.0"
+    "0.1.1"
 }
 
 /// What the command line asked for. `stop` >= 0 means the reading has
