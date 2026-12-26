@@ -15,17 +15,39 @@ doc my             # jumps to ~/documents/myfiles (multi-term)
 
 No command prefix required.
 
-lope is [gump](https://github.com/tenseleyFlow/gump) 0.2.7 ported to wolf and
-renamed (Track 13, ruling #91): the same store rule, frecency, hooks,
-resolution order and commands; a matcher of its own (gump's wraps a third
-party's, nucleo); and two things gump could not have: a hook for
-[pelt](https://github.com/wolffe-lang/pelt), the POSIX shell in wolf, so lope
-runs on PAX; and its speed measured against gump's in CI.
+lope ports [gump](https://github.com/tenseleyFlow/gump) 0.2.7 to Wolf.
+It keeps the store rule, frecency, hooks, resolution order and commands,
+with a matcher of its own. It adds a hook for
+[pelt](https://github.com/wolffe-lang/pelt), the POSIX shell used on PAX,
+and tests query speed against gump.
 
 ## Install
 
-lope is not published yet. The packaging is prepared in `packaging/`
-(a Homebrew formula, an AUR `PKGBUILD`, an RPM spec) for a release.
+Download the experimental [0.1.0 release](https://github.com/wolffe-lang/lope/releases/tag/v0.1.0)
+archive and its matching `.sha256` file. Use `x86_64-unknown-linux-gnu`
+on glibc Linux x86-64 or `aarch64-apple-darwin` on an Apple Silicon Mac.
+In the download directory, check the archive before extracting it:
+
+```sh
+host=x86_64-unknown-linux-gnu   # or aarch64-apple-darwin
+archive=lope-0.1.0-$host.tar.gz
+shasum -a 256 -c "$archive.sha256"  # or sha256sum -c "$archive.sha256"
+```
+
+If the checksum matches, install the one executable:
+
+```sh
+tar -xzf "$archive"
+mkdir -p "$HOME/.local/bin"
+install -m 755 "lope-0.1.0-$host/lope" "$HOME/.local/bin/lope"
+"$HOME/.local/bin/lope" --version
+```
+
+The executable prints `lope 0.1.0`. Add `$HOME/.local/bin` to your `PATH`
+before opting into the shell integration below. Installation does not modify
+startup files. Keep the archive's licences, `THIRD-PARTY-NOTICES` and
+`BUILD.json`; the tagged tree contains the corresponding project source and
+build scripts. The Homebrew, AUR and RPM examples are not published packages.
 
 **From source** (the toolchain is fetched by digest; wolf 0.2.42):
 ```bash
@@ -42,7 +64,7 @@ tools/mkstatic target/static      # on a baseline glibc, e.g. an Ubuntu containe
 ## On PAX
 
 lope is preinstalled on [PAX](https://github.com/wolffe-lang/pax) as
-`/bin/lope` (px54): pax's `tools/mklope` builds it from this tree at the
+`/bin/lope`. PAX's `tools/mklope` builds it from this tree at the
 commit `user/lope.pin` names, with the toolchain this tree pins, as
 `tools/mkstatic` does (`cc -static`, a baseline glibc, the digest in the
 pin). PAX's console shell is pelt, started with `ENV=/etc/shrc`, and
@@ -244,6 +266,7 @@ zoxide is not installed on that host, so gump against zoxide was not measured.
 
 ## Licence
 
-GPL-3.0-or-later (`LICENSE`), with the wolf Training Data Permission
-(`LICENSE-TRAINING-DATA`). gump is MIT and every commit of it is the
-maintainer's, so the port is theirs to relicense.
+GPL-3.0-or-later (`LICENSE`), with the Wolf Training Data Permission
+(`LICENSE-TRAINING-DATA`). The archive notices credit the MIT-licensed Gump
+port inputs, the Unicode character data behind the fold table, and the
+linked Wolf standard library and runtime. Pelt and fzf are not bundled.
