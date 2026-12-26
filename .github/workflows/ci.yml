@@ -112,6 +112,9 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - name: release metadata and distribution notices
+        run: python3 -I ci/release-inputs.py
+
       - run: python3 ci/tiers-test.py
       - name: the toolchain fetch retried through any error (ci/fetch-retry-test.py)
         run: python3 -I ci/fetch-retry-test.py
@@ -239,6 +242,15 @@ jobs:
       - name: the static x86-64 build and its digest (PAX)
         if: ${{ !cancelled() }}
         run: tools/mkstatic target/static
+
+      - name: check the static ELF and exercise a fresh store
+        if: ${{ !cancelled() }}
+        run: python3 -I ci/release-static.py target/static/lope
+
+      - name: exercise the static Lope hook with packaged Pelt 0.2.0-1
+        if: ${{ !cancelled() }}
+        timeout-minutes: 5
+        run: python3 -I ci/check-packaged-pelt.py --fetch --lope target/static/lope --logs hook-logs-packaged-pelt
 
       - name: the harnesses see a difference (the planted reds)
         if: ${{ !cancelled() }}

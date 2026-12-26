@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "name": "lope",
+  "experimental": true,
+  "manifest": "src/wolf.pkg",
+  "gate_workflow": ".github/workflows/release-gate.yml",
+  "gate_profile": "full",
+  "build": ["tools/build", "--release"],
+  "binaries": {"lope": "target/release/lope"},
+  "version_args": ["--version"],
+  "version_pattern": "^lope (?P<version>[0-9]+\\.[0-9]+\\.[0-9]+)$",
+  "smoke": [["{bin}/lope", "--version"], ["{bin}/lope", "init", "pelt"]],
+  "extra_files": ["LICENSE-TRAINING-DATA"],
+  "notices": ["notices/GUMP", "notices/UNICODE", "notices/WOLF-STD"]
+}
