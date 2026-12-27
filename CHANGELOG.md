@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 — 2026-12-26
+## 0.1.0 — 2026-12-28
 
 First experimental release of Lope, a frecency-based directory jumper. The
 Linux x86-64 and macOS arm64 archives install one `lope` executable. Shell
